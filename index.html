@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ЕГРПК</title>
+<style>
+body{font-family:Arial,sans-serif;background:#eef3fb;margin:0}
+.wrap{max-width:850px;margin:40px auto;background:#fff;padding:30px;border-radius:12px;box-shadow:0 5px 20px rgba(0,0,0,.15)}
+h1{color:#0b4ea2;margin-bottom:5px}
+.small{color:#666}
+table{width:100%;border-collapse:collapse;margin:20px 0}
+td{border:1px solid #ccc;padding:8px}
+button{padding:12px 20px;border:none;border-radius:6px;font-size:16px;cursor:pointer}
+.red{background:#c62828;color:#fff}
+.green{background:#0b8f42;color:#fff}
+#msg,#after{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Единый государственный реестр подаренных кальянов (ЕГРПК)</h1>
+<div class="small">Проверка записи...</div>
+<progress id="p" max="100" value="0" style="width:100%;height:24px"></progress>
+<div id="main" style="display:none">
+<h2 style="color:green">✅ Запись найдена</h2>
+<table>
+<tr><td>Регистрационный номер</td><td>ЕГРПК-001/2026-Д</td></tr>
+<tr><td>Дата регистрации</td><td>18.07.2026</td></tr>
+<tr><td>Дарители</td><td>Павел, Анастасия</td></tr>
+<tr><td>Одаряемый</td><td>Леонид</td></tr>
+<tr><td>Статус</td><td><b>ПОДАРЕН НАВСЕГДА</b></td></tr>
+</table>
+<div id="msg" style="padding:15px;background:#fff8d6;border:1px solid #f0d36d;border-radius:8px">
+<h2>😂 Ты правда решил проверить государственный реестр подаренных кальянов?</h2>
+<p>Поздравляем! Ты официально стал владельцем кальяна.</p>
+</div>
+<p>
+<button class="red" onclick="cancelGift()">❌ Отменить договор</button>
+<button class="green" id="docs" style="display:none" onclick="window.open('https://disk.yandex.ru','_blank')">📄 Скачать оригиналы документов</button>
+</p>
+<div id="after"></div>
+</div>
+</div>
+<script>
+let v=0;
+let t=setInterval(()=>{
+ v+=5;
+ p.value=v;
+ if(v>=100){
+  clearInterval(t);
+  main.style.display='block';
+  msg.style.display='block';
+ }
+},80);
+
+function cancelGift(){
+ alert("Ошибка 403\n\nВозврат имущества невозможен.\nДарители окончательно смирились.\n\nРекомендуется купить Павлу банку MUSTHAVE PINKMAN 😄");
+ docs.style.display='inline-block';
+}
+</script>
+</body>
+</html>
